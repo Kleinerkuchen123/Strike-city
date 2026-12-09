@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^l6-[a-z]{4}$/)",
+        "p": {
+          "$player": {
+            ".write": "$room.matches(/^l6-[a-z]{4}$/) && $player.matches(/^p[a-z0-9]{6,16}$/)",
+            ".validate": "!newData.exists() || newData.hasChildren()"
+          }
+        }
+      }
+    }
+  }
+}
